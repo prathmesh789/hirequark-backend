@@ -9,21 +9,33 @@ public class AuthMessageResponse {
     private String email;
     private boolean otpRequired;
     private UserResponse user;
+    private String token;
     private String demoOtp;
 
     public AuthMessageResponse() {
     }
 
     public AuthMessageResponse(String message, String email, boolean otpRequired, UserResponse user) {
-        this(message, email, otpRequired, user, null);
+        this(message, email, otpRequired, user, null, null);
     }
 
     public AuthMessageResponse(
             String message, String email, boolean otpRequired, UserResponse user, String demoOtp) {
+        this(message, email, otpRequired, user, null, demoOtp);
+    }
+
+    public AuthMessageResponse(
+            String message,
+            String email,
+            boolean otpRequired,
+            UserResponse user,
+            String token,
+            String demoOtp) {
         this.message = message;
         this.email = email;
         this.otpRequired = otpRequired;
         this.user = user;
+        this.token = token;
         this.demoOtp = demoOtp;
     }
 
@@ -41,6 +53,10 @@ public class AuthMessageResponse {
 
     public UserResponse getUser() {
         return user;
+    }
+
+    public String getToken() {
+        return token;
     }
 
     public String getDemoOtp() {

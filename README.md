@@ -2,6 +2,10 @@
 
 Production REST API for **HireQuark**, a full-stack Job Recruitment Portal built with **Java 17**, **Spring Boot**, **Spring Security**, **JPA/Hibernate**, and **PostgreSQL**.
 
+- **Live Web App (HTTPS):** https://hirequark.vercel.app
+- **Live API Base URL (HTTPS):** https://hirequark-backend.onrender.com
+- **Frontend Repository:** https://github.com/prathmesh789/hirequark-frontend
+
 ## Key Features
 
 - **Role-Based Auth & 2FA Email OTP:** Candidate and Recruiter sign-up/login with BCrypt password hashing, `SecureRandom` 6-digit 2FA OTP (5-minute expiry, HTTPS Brevo Email API + SMTP support), and stateless HS256 JWT stored in `HttpOnly` auth cookies.

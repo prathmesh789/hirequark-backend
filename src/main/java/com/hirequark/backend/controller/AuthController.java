@@ -79,13 +79,16 @@ public class AuthController {
                 .path("/")
                 .maxAge(jwtService.getExpirationSeconds())
                 .sameSite(cookieSameSite)
+                .partitioned(cookieSecure)
                 .build();
 
         AuthMessageResponse response = new AuthMessageResponse(
                 "OTP verified! Welcome, " + verifiedUser.getFullName() + ".",
                 verifiedUser.getEmail(),
                 false,
-                UserResponse.from(verifiedUser)
+                UserResponse.from(verifiedUser),
+                jwt,
+                null
         );
 
         return ResponseEntity.ok()
@@ -101,6 +104,7 @@ public class AuthController {
                 .path("/")
                 .maxAge(0)
                 .sameSite(cookieSameSite)
+                .partitioned(cookieSecure)
                 .build();
 
         return ResponseEntity.ok()
